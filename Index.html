@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head> 
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi portfolio</title>
+
+  <!-- Fuentes y Bootstrap -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    /* ----------- ESTILOS GENERALES ----------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', regular;
+      color: #CCCCC;
+      background-color: #F4DF74C;
+      scroll-behavior: smooth;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3 {
+      font-weight: 700;
+    }
+
+    section {
+      padding: 80px 20px;
+    }
+
+    /* ----------- NAVBAR ----------- */
+    .navbar {
+      background: #3F2D1F !important;
+      padding: 15px 30px;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .navbar.scrolled {
+      background: #F4DF74;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: #CCCCC !important;
+    }
+
+    .nav-link {
+      color: #CCCCC !important;
+      font-weight: 500;
+      margin-left: 10px;
+    }
+
+    .nav-link:hover {
+      color: #F4DF74 !important;
+      text-decoration: underline;
+    }
+
+    /* ----------- SECCIÓN INICIO ----------- */
+    #inicio {
+      background: #F4DF74;
+      color: #000000;
+      text-align: center;
+      padding-top: 120px;
+      padding-bottom: 100px;
+    }
+
+    #inicio h1 {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+      animation: fadeInDown 1s ease;
+    }
+
+    #inicio p {
+      font-size: 1.2rem;
+      margin-bottom: 25px;
+      animation: fadeInUp 1s ease;
+    }
+
+    #inicio .btn {
+      background-color: #fff;
+      color: #333;
+      border: none;
+      font-weight: 600;
+      padding: 10px 25px;
+      border-radius: 25px;
+      transition: all 0.3s;
+    }
+
+    #inicio .btn:hover {
+      background-color: #CCCCC
+      color: #000000;
+      transform: scale(1.05);
+    }
+
+    /* ----------- SOBRE MÍ ----------- */
+    #sobremi {
+      background: #F1E8DC;
+    }
+
+    #sobremi h2 {
+      text-align: center;
+      margin-bottom: 50px;
+      color: #333;
+    }
+
+    .card {
+      border: none;
+      border-radius: 15px;
+      transition: all 0.3s ease;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    .card img {
+      height: 200px;
+      object-fit: cover;
+    }
+
+    /* ----------- GALERÍA ----------- */
+    #galeria {
+      background: #A37E4E;
+      color: #fff;
+    }
+
+    #galeria h2 {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .gallery-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 0 20px;
+    }
+
+    .gallery-container img {
+      width: 100%;
+      height: 200px;
+      border-radius: 12px;
+      object-fit: cover;
+      transition: all 0.3s ease;
+    }
+
+    .gallery-container img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    /* ----------- CONTACTO ----------- */
+    #contacto {
+      background: #F4DF74;
+    }
+
+    #contacto h2 {
+      text-align: center;
+      margin-bottom: 40px;
+      color: #333;
+    }
+
+    #contacto form {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    #contacto .btn {
+      background: #333;
+      color: #fff;
+      font-weight: 600;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+    }
+
+    #contacto .btn:hover {
+      background: #6FA7D8;
+      color: #000;
+      transform: scale(1.05);
+    }
+
+    /* ----------- FOOTER ----------- */
+    footer {
+      background: #3F2D1F;
+      color: #fff;
+      text-align: center;
+      padding: 25px;
+      margin-top: 50px;
+    }
+
+    /* ----------- ANIMACIONES ----------- */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 0; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 0; transform: translateY(0); }
+    }
+
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#inicio">Arantza González</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Alternar navegación">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="#sobremi">Sobre mí</a></li>
+          <li class="nav-item"><a class="nav-link" href="#galeria">Galería</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Inicio -->
+  <section id="inicio">
+     <img src="emoji.png" alt="holi">
+    <figure class="text-center">
+  <blockquote class="blockquote">
+    <p>Hola, soy Arantza</p>
+  </blockquote>
+  <figcaption class="blockquote-footer">
+    Soy estudiante de Diseño gráfico <cite title="Source Title">en Ies carrús</cite>
+  </figcaption>
+    <button type="button" class="btn" data-bs-toggle="modal" data-bs-target="#aboutModal">Ver más</button>
+  </section>
+
+  <!-- Modal -->
+  <div class="modal fade" id="aboutModal" tabindex="-1" aria-labelledby="aboutModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="aboutModalLabel">Sobre mí</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+           Bienvenido a mi portfolio.
+           Aquí conocerás un poquito de mi y de mis proyecto
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sobre mí -->
+  <section id="sobremi">
+    <div class="container text-center">
+      <h2>Sobre mí</h2>
+      <div class="row g-4 align-items-center">
+        <div class="col-md-4">
+          <div class="card shadow-sm">
+            <img src="sobre mi.jpg" alt="sobre mi">
+            <div class="card-body">
+              <p>Me llamo Arantza, tengo 26 años y soy de alicante.
+              Me gustan muchos los animales,ir a la playa, hacer rutas por la monaña, los atardeceres..</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card shadow-sm">
+            <img src="Estudios2.jpg" alt="Estudios2">
+            <div class="card-body">
+              <p>Tengo el titulo de Preimpresión digital y ahora estoy cursando el grado superior de depim para completar mi formación.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card shadow-sm">
+            <img src="experiencia.jpg" alt="Experiencia">
+            <div class="card-body">
+              <p>Trabajo en una empresa de impresión digital en las cuales hice las practicas el año pasado en primero.
+              En las prácticas del grado medio las hice en Factoria 14</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galería -->
+  <section id="galeria">
+    <div class="container text-center">
+      <h2>Galería</h2>
+      <div class="gallery-container">
+        <img src="gato.jpg" alt="Proyecto 1">
+        <img src="sobre mi.jpg" alt="Proyecto 2">
+        <img src="Estudios2.jpg" alt="Proyecto 3">
+        <img src="experiencia.jpg" alt="Proyecto 4">
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto">
+    <h2>Contacto</h2>
+    <div class="container">
+      <form>
+        <div class="mb-3">
+          <label for="nombre" class="form-label">Nombre</label>
+          <input type="text" class="form-control" id="nombre" placeholder="Tu nombre">
+        </div>
+        <div class="mb-3">
+          <label for="correo" class="form-label">Correo electrónico</label>
+          <input type="email" class="form-control" id="correo" placeholder="nombre@ejemplo.com">
+        </div>
+        <div class="mb-3">
+          <label for="mensaje" class="form-label">Mensaje</label>
+          <textarea class="form-control" id="mensaje" rows="4" placeholder="Escribe tu mensaje..."></textarea>
+        </div>
+        <div class="text-center">
+          <button type="submit" class="btn px-5 py-2">Enviar</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 | Portfolio de Arantza</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Cambiar color del navbar al hacer scroll
+    window.addEventListener("scroll", function() {
+      const navbar = document.querySelector(".navbar");
+      navbar.classList.toggle("scrolled", window.scrollY > 50);
+    });
+  </script>
+</body>
+</html>
